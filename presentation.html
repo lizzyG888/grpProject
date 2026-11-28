@@ -52,26 +52,6 @@ class: center, middle
 
 ---
 
-# xaringan
-
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
-
---
-
-- Like this
-
----
-
-# Hello World
-
-- Click the `Knit` button to compile your presentation
-
-- Make sure to commit and push all resulting files to your GitHub repo
-
----
-
 class: inverse, center, middle
 
 # Data &amp; Variables
@@ -84,8 +64,76 @@ class: inverse, center, middle
 
 ---
 
-class: inverse, middle, center
+class: inverse, center
+#### Temperature
 
+
+
+&lt;div style="display: flex; gap: 25px;"&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/temperature.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
+
+The Pearson correlation coefficient was calculated to be 0.69982 to 5 significant figures &lt;br&gt;
+Both values are seen to rise and fall similarly &lt;br&gt; 
+We see a positive, moderate correlation between temperature and bike demand &lt;br&gt;
+&lt;/div&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/tempgroup.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
+
+This can be seen easily through the bar chart above &lt;br&gt;
+While these figures only demonstrate correlation, its influence on variation in demand can be seen later on in the model with temperature as a singular predictor &lt;br&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+
+---
+class: inverse, center
+#### Humidity
+
+
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="img/humidity.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+&lt;/div&gt;
+At first glance it appears that bike demand and humidity rise and fall simultaneously &lt;br&gt;
+However, we see that there is no discernible pattern for humidity and hence a very correlation between the two &lt;br&gt;
+This is further seen as the pearson correlation coefficient is only 0.028 &lt;br&gt;
+---
+
+class: inverse, center
+#### Rainfall
+
+
+
+&lt;div style="display: flex; gap: 25px;"&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/rainfall.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
+
+It appears that there is no visible relationship between the demand for bikes and rainfall &lt;br&gt;
+Rainfall remains low and constant throughout the year &lt;br&gt;
+The Pearson correlation coefficient of -0.214 tells us there is a negative, weak relationship between the two &lt;br&gt;
+
+&lt;/div&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/rainbox.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
+
+The above graph shows that most, if not, all of the non-zero values for rainfall are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall &lt;br&gt;
+Hence, we decided not to include it in the final model &lt;br&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+---
 # Single Predictor Models
 
 ---
@@ -158,187 +206,24 @@ class: inverse, middle, center
 # Model Evaluation
 
 ---
-
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns `\(^*\)`
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
-
+class: inverse, middle
+## Comparing Singular Predictor Models
 ---
 
-# Code
-
-
-``` r
-# a boring regression
-model &lt;- lm(dist ~ speed, data = cars)
-tidy(model)
-```
-
-```
-## # A tibble: 2 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)   -17.6      6.76      -2.60 1.23e- 2
-## 2 speed           3.93     0.416      9.46 1.49e-12
-```
-
-``` r
-glance(model)
-```
-
-```
-## # A tibble: 1 × 12
-##   r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
-##       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-## 1     0.651         0.644  15.4      89.6 1.49e-12     1  -207.  419.  425.
-## # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;
-```
+class: inverse, middle
+## The Model We Chose and Why
 
 ---
+class: inverse, middle
+## Why not any other model?
+&lt;p style="font-size: 28px;"&gt;
+Logistic models: Since we were not predicting a categorical variable, we could not use logistic models &lt;br&gt;
 
-# Plots
+Model 4: While model 4 is simpler using only temperature and sunlight, it has a lower adjusted r square value and a higher RMSE value &lt;br&gt;
+It also only included two factors of weather as opposed to Model 1 which includes 3 factors &lt;br&gt;
 
-
-
-&lt;img src="presentation_files/figure-html/plot-iris-1.png" alt="" width="80%" /&gt;
-
----
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="100%" /&gt;
-]
-
----
-
-# Tables
-
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
-
-&lt;table&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Width &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Width &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Species &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.2 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.3 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.4 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
----
-
-# Images
-
-&lt;div class="figure" style="text-align: center"&gt;
-&lt;img src="img/edinburgh-castle.jpg" alt="Image credit: Photo by Jörg Angeli on Unsplash." width="55%" /&gt;
-&lt;p class="caption"&gt;Image credit: Photo by Jörg Angeli on Unsplash.&lt;/p&gt;
-&lt;/div&gt;
-
-Or you can also include a full page image. See next slide.
-
----
-
-
-class: inverse, center, middle
-background-image: url(img/edinburgh-castle.jpg)
-background-size: contain
----
-
-# Math Expressions
-
-You can write LaTeX math expressions inside a pair of dollar signs, e.g. &amp;#36;\alpha+\beta$ renders `\(\alpha+\beta\)`. You can use the display style with double dollar signs:
-
-```
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-```
-
-`$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$`
-
-Limitations:
-
-1. The source code of a LaTeX math expression must be in one line, unless it is inside a pair of double dollar signs, in which case the starting `$$` must appear in the very beginning of a line, followed immediately by a non-space character, and the ending `$$` must be at the end of a line, led by a non-space character;
-
-1. There should not be spaces after the opening `$` or before the closing `$`.
-
-1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
-
----
-
-# Feeling adventurous?
-
-- Want to find out more about `xaringan`? See https://slides.yihui.name/xaringan/#1.
-
-- You are welcome to use the default styling of the slides. In fact, that's what I expect majority of you will do. You will differentiate yourself with the content of your presentation.
-
-- But some of you might want to play around with slide styling. The 
-`xaringanthemer` provides some solutions for this that: https://pkg.garrickadenbuie.com/xaringanthemer.
-
-- And if you want more bells and whistles, there is also `xaringanExtra`: https://pkg.garrickadenbuie.com/xaringanExtra.
+Singular Predictors: These only attributed for certain aspects of weather and did not provide a condensed answer to our research question &lt;br&gt;
+&lt;/p&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
