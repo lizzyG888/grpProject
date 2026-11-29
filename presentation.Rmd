@@ -125,7 +125,7 @@ humid_temp = inner_join(df_bike_humid, df_bike_temp, by = c("day_bike_count", "d
 
 #trialdf15 -> df_sunlight
 df_sunlight <- df%>% 
-  select(date, rented_bike_count, solar_radiation_mj_m2)%>% 
+  select(date, rented_bike_count, solar_radiation_mj_m2, seasons)%>% 
   group_by(date) %>%
   mutate(
     hours_of_sunlight=sum(solar_radiation_mj_m2 > 0, na.rm = TRUE),
@@ -148,31 +148,61 @@ class: center, middle
 ## To what extent can variation in bike demand throughout the year in Seoul be attributed to changes in weather?
 
 ---
+class: inverse, middle
+## Why this question?
+<p style="font-size: 28px;">
+We hypothesized that fluctuations in temperature, rainfall, humidity and daylight hours had a large influence and measurable effect on the demand for bike rentals in Seoul. <br>
 
-# xaringan
 
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
-
---
-
-- Like this
-
+With our question we aim to explore the relationship between daily bike demand and weather in Seoul, and eventually build a suitable model predicting bike demand from these factors.<br>
+</p>
 ---
+class: inverse, middle
+##Applications:
+<p style="font-size: 28px;">
+Such a model predicting variation in bike demand based on weather may be useful for different reasons: <br>
 
-# Hello World
 
-- Click the `Knit` button to compile your presentation
+City planners can make more informed decisions on resource allocation (eg. providing more bikes in a certain season).<br>
+Bike sharing businesses might adjust their pricing according to the season or invest in bikes that perform better in a certain weather type.
 
-- Make sure to commit and push all resulting files to your GitHub repo
 
+A model like this may help optimize bike sharing systems in Seoul. 
+</p>
 ---
 
 class: inverse, center, middle
 
 # Data & Variables
 
+---
+class: inverse, middle
+##Main Variables of Interest
+<p style="font-size: 28px;">
+- Date
+- Rented Bike Count
+- Temperature
+- Humidity
+- Rainfall
+- Solar Radiation
+
+Others: Seasons, hour
+
+---
+class: inverse, middle
+##Cleaning & new variables
+- When importing the dataset, we ran different functions to clean, identify any missing values and make suitable adjustments. For example, we converted the date variable into a string with format yyyy-mm-dd so it could be plotted in visualisations.
+
+```{r missing values}
+any(is.na(df))
+```
+- We also derived new variables for our analysis:
+   - Daily bike count
+   - Mean daily temperature
+   - Mean daily rainfall
+   - Mean daily humidity
+   - Daylight hours
+   - Others: temperature group, mean hourly bike count
 ---
 
 class: inverse, center, middle
@@ -181,8 +211,154 @@ class: inverse, center, middle
 
 ---
 
-class: inverse, middle, center
+class: inverse, center
+#### Temperature
 
+```{r temperature exploration, echo = FALSE, fig.width=10, fig.height=4, out.width="65%", message=FALSE, warning=FALSE }
+coeff <- 0.001
+
+temperature <- ggplot(data = df_bike_temp, mapping = aes(x = date)) +
+  geom_point(aes(y = day_bike_count), 
+             colour = "tomato", size = 1, alpha = 0.4) + 
+  geom_smooth(aes(y = day_bike_count), se = FALSE, 
+              colour = "tomato", linewidth = 0.6) +
+  geom_point(aes(y = mean_day_temp_c/ coeff), 
+             colour = "cornflowerblue", size = 1, alpha = 0.4) +
+  geom_smooth(aes(y = mean_day_temp_c/ coeff), se = FALSE, 
+              colour = "cornflowerblue", linewidth = 0.6) +
+  labs(x = "Date",
+       title = "Correlation Between Temperature and Bikes Demanded") +
+  scale_y_continuous(
+    name = "Number of Rented Bikes",
+    sec.axis = sec_axis(~.*coeff, name="Temperature (in degrees celsius)")
+  )+
+  theme(
+    axis.title.y = element_text(color = "tomato", size = 13),
+    axis.title.y.right = element_text(color = "cornflowerblue", size = 13)
+  ) 
+
+tempgroup <- ggplot(data = df_temp_mean, aes(x = temp_grp, y = mean_bike_count, fill = "salmon" ))+
+  geom_col()+
+  theme_bw()+
+  labs(x = "Temperature group (degrees celsius)",
+       y = "Number of Rented Bikes", 
+       title = "Bikes Demanded for Temperature Groups")+
+  theme(legend.position = "none")
+
+ggsave("temperature.png", temperature, width = 6, height = 4, dpi = 300)
+ggsave("tempgroup.png", tempgroup, width = 6, height = 4, dpi = 300)
+
+```
+
+<div style="display: flex; gap: 25px;">
+
+<div style="width: 50%;">
+
+<img src="img/temperature.png" style="width: 100%; height: 400px; object-fit: contain;">
+
+The Pearson correlation coefficient was calculated to be 0.69982 to 5 significant figures <br>
+Both values are seen to rise and fall similarly <br> 
+We see a positive, moderate correlation between temperature and bike demand <br>
+</div>
+
+<div style="width: 50%;">
+
+<img src="img/tempgroup.png" style="width: 100%; height: 400px; object-fit: contain;">
+
+This can be seen easily through the bar chart above <br>
+While these figures only demonstrate correlation, its influence on variation in demand can be seen later on in the model with temperature as a singular predictor <br>
+
+</div>
+
+</div>
+
+
+---
+class: inverse, center
+#### Humidity
+```{r humidity, echo = FALSE, fig.width=10, fig.height=4, out.width="65%", message=FALSE, warning=FALSE}
+coeff <- 0.001
+
+humidity <- ggplot(df_bike_humid, aes(x = date)) +
+  geom_point(aes(y = day_bike_count), colour = "hotpink", size = 0.6) + 
+  geom_smooth(aes(y = day_bike_count), se = FALSE, colour = "hotpink", size = 0.6) +
+  geom_point(aes(y = mean_day_humidity/ coeff), colour = "chartreuse4", size = 0.6) +
+  geom_smooth(aes(y = mean_day_humidity/ coeff), se = FALSE, colour = "chartreuse4", size = 0.6) +
+  labs(x = "Date",
+       title = "Correlation Between Mean Humidity and Bikes Demanded") +
+  scale_y_continuous(
+    name = "Number of Rented Bikes",
+    sec.axis = sec_axis(~.*coeff, name="Humidity (%)")
+  )+
+  theme(
+    axis.title.y = element_text(color = "hotpink", size=13),
+    axis.title.y.right = element_text(color = "chartreuse4", size=13)
+  )
+ggsave("humidity.png", humidity, width = 6, height = 4, dpi = 300)
+
+```
+
+<div style="display: flex; justify-content: center;">
+  <img src="img/humidity.png" style="width: 175%; height: 400px; object-fit: contain;">
+</div>
+At first glance it appears that bike demand and humidity rise and fall simultaneously <br>
+However, we see that there is no discernible pattern for humidity and hence a very correlation between the two <br>
+This is further seen as the pearson correlation coefficient is only 0.028 <br>
+---
+
+class: inverse, center
+#### Rainfall
+
+```{r rainfall exploration, echo = FALSE, fig.width=10, fig.height=4, out.width="65%", message=FALSE, warning=FALSE }
+
+rainfall <- ggplot(df_bike_rain, aes(x = date)) +
+  geom_point(aes(y = day_bike_count), colour = "violetred", size = 0.6) + 
+  geom_smooth(aes(y = day_bike_count), se = FALSE, colour = "violetred", size = 0.6) +
+  geom_point(aes(y = mean_day_rainfall/ coeff), colour = "royalblue4", size = 0.6) +
+  geom_smooth(aes(y = mean_day_rainfall/ coeff), se = FALSE, colour = "royalblue4", size = 0.6) +
+  labs(x = "Date",
+       title = "Correlation Between Number of Rented Bikes and Mean Rainfall for a Day") +
+  scale_y_continuous(
+    name = "Number of Rented Bikes",
+    sec.axis = sec_axis(~.*coeff, name="Rainfall (mm)")
+  )+
+  theme(
+    axis.title.y = element_text(color = "violetred", size=13),
+    axis.title.y.right = element_text(color = "royalblue4", size=13)
+  )
+
+rainbox <- ggplot(data = df, mapping = aes(x = rainfall_mm))+
+  geom_boxplot()
+
+ggsave("rainfall.png", rainfall, width = 6, height = 4, dpi = 300)
+ggsave("rainbox.png", rainbox, width = 6, height = 4, dpi = 300)
+
+```
+
+<div style="display: flex; gap: 25px;">
+
+<div style="width: 50%;">
+
+<img src="img/rainfall.png" style="width: 100%; height: 400px; object-fit: contain;">
+
+It appears that there is no visible relationship between the demand for bikes and rainfall <br>
+Rainfall remains low and constant throughout the year <br>
+The Pearson correlation coefficient of -0.214 tells us there is a negative, weak relationship between the two <br>
+
+</div>
+
+<div style="width: 50%;">
+
+<img src="img/rainbox.png" style="width: 100%; height: 400px; object-fit: contain;">
+
+The above graph shows that most, if not, all of the non-zero values for rainfall are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall <br>
+Hence, we decided not to include it in the final model <br>
+
+</div>
+
+</div>
+
+---
 # Single Predictor Models
 
 ---
@@ -209,7 +385,7 @@ D_E = 8906.8 + 621.3T_M
 $$
 
 $D_E =$ Estimated Daily Demand  
-$T_M =$ Daily Hours of Sunlight
+$T_M =$ Daylight hours
 
 ---
 
@@ -247,7 +423,7 @@ ggplot(data = bike_sun_df, mapping = aes(x = hours_of_sunlight, y = day_bike_cou
 geom_smooth(method = "lm", colour = "skyblue", se = FALSE) +
   labs( x = "Hours of Sunlight",
         y = "Total Bike Count for a Day",
-        title = "Linear model for daily bike count\nfrom hours of sunlight") +
+        title = "Linear model for daily bike count\nfrom daylight hours") +
   theme_bw()
 
 
@@ -263,7 +439,7 @@ bike_sun_aug <- augment(bike_sun_fit$fit)
 ggplot(bike_sun_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_jitter(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Sunlight hours") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Daylight Hours") +
   theme_bw()
 
 ```
@@ -273,7 +449,7 @@ D_E = -25387.0 + 3461.6S_H
 $$
 
 $D_E =$ Estimated Daily Demand  
-$S_H =$ Daily Hours of Sunlight
+$S_H =$ Daylight hours
 
 ---
 
@@ -292,7 +468,7 @@ bike_all_fit <- linear_reg() %>%
 ggplot(bike_all_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_point(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature, Humidity, and Hours of Sunlight") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature, Humidity, and Daylight Hours") +
   theme_bw()
 ```
 
@@ -303,7 +479,7 @@ Where:
 $D_E =$ Estimated Daily Demand  
 $T_M =$ Mean Daily Temperature  
 $H_M =$ Mean Daily Humidity  
-$S_H =$ Daily Hours of Sunlight  
+$S_H =$ Daylight hours 
 ---
 ```{r 2 predictors, echo = FALSE, out.width="65%"}
 bike_2_fit <- linear_reg() %>% 
@@ -315,7 +491,7 @@ bike_2_fit <- linear_reg() %>%
 ggplot(bike_2_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_point(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature and Hours of Sunlight") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature and Daylight Hours") +
   theme_bw()
 ```
 
@@ -325,7 +501,7 @@ $$
 Where:  
 $D_E =$ Estimated Daily Demand  
 $T_M =$ Mean Daily Temperature  
-$S_H =$ Daily Hours of Sunlight  
+$S_H =$ Daylight hours
 ---
 
 class: inverse, middle, center
@@ -333,129 +509,21 @@ class: inverse, middle, center
 # Model Evaluation
 
 ---
-
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns $^*$
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
-
+class: inverse, middle
+## Comparing Singular Predictor Models
 ---
 
-# Code
-
-```{r boring-regression}
-# a boring regression
-model <- lm(dist ~ speed, data = cars)
-tidy(model)
-glance(model)
-```
+class: inverse, middle
+## The Model We Chose and Why
 
 ---
+class: inverse, middle
+## Why not any other model?
+<p style="font-size: 28px;">
+Logistic models: Since we were not predicting a categorical variable, we could not use logistic models <br>
 
-# Plots
+Model 4: While model 4 is simpler using only temperature and sunlight, it has a lower adjusted r square value and a higher RMSE value <br>
+It also only included two factors of weather as opposed to Model 1 which includes 3 factors <br>
 
-```{r recode-species, echo = FALSE}
-# In this chunk I'm doing a bunch of analysis that I don't want to present 
-# in my slides. But I need the resulting data frame for a plot I want to present.
-iris_modified <- iris %>%
-  mutate(Species = fct_other(Species, keep = "setosa"))
-```
-
-```{r plot-iris, echo = FALSE}
-# Code hidden with echo = FALSE
-# Uses modified iris dataset from previous chunk
-# Play around with height and width until you're happy with the look
-ggplot(data = iris_modified, mapping = aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
-  geom_point() + 
-  theme_minimal() # theme options: https://ggplot2.tidyverse.org/reference/ggtheme.html
-```
-
----
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-```{r warning=FALSE, out.width="100%", fig.width=4, echo=FALSE}
-# see how I changed out.width and fig.width from defaults
-# to make the figure bigger
-ggplot(penguins, aes(x = bill_length_mm, y = species, color = species)) +
-  geom_boxplot() +
-  theme_minimal()
-```
-]
-
----
-
-# Tables
-
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
-
-```{r iris-table, echo = FALSE}
-kable(head(iris), format = "html")
-```
-
----
-
-# Images
-
-```{r castle, echo = FALSE, out.width = "55%", fig.align = "center", fig.cap = "Image credit: Photo by Jörg Angeli on Unsplash."}
-include_graphics("img/edinburgh-castle.jpg")
-```
-
-Or you can also include a full page image. See next slide.
-
----
-
-
-class: inverse, center, middle
-background-image: url(img/edinburgh-castle.jpg)
-background-size: contain
----
-
-# Math Expressions
-
-You can write LaTeX math expressions inside a pair of dollar signs, e.g. &#36;\alpha+\beta$ renders $\alpha+\beta$. You can use the display style with double dollar signs:
-
-```
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-```
-
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-
-Limitations:
-
-1. The source code of a LaTeX math expression must be in one line, unless it is inside a pair of double dollar signs, in which case the starting `$$` must appear in the very beginning of a line, followed immediately by a non-space character, and the ending `$$` must be at the end of a line, led by a non-space character;
-
-1. There should not be spaces after the opening `$` or before the closing `$`.
-
-1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
-
----
-
-# Feeling adventurous?
-
-- Want to find out more about `xaringan`? See https://slides.yihui.name/xaringan/#1.
-
-- You are welcome to use the default styling of the slides. In fact, that's what I expect majority of you will do. You will differentiate yourself with the content of your presentation.
-
-- But some of you might want to play around with slide styling. The 
-`xaringanthemer` provides some solutions for this that: https://pkg.garrickadenbuie.com/xaringanthemer.
-
-- And if you want more bells and whistles, there is also `xaringanExtra`: https://pkg.garrickadenbuie.com/xaringanExtra.
+Singular Predictors: These only attributed for certain aspects of weather and did not provide a condensed answer to our research question <br>
+</p>

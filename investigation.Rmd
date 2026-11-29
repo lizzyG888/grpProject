@@ -31,7 +31,8 @@ library(plotly)
 ```{r load-data}
 # load your data 
 
-df = read.csv("data/SeoulBikeData.csv", fileEncoding = "latin1") %>% clean_names() %>%
+df = read.csv("data/SeoulBikeData.csv", fileEncoding = "latin1") %>% 
+  clean_names() %>%
   mutate(date = as.Date(date, format = "%d/%m/%Y"))
 
 ```
@@ -377,7 +378,7 @@ mapping = aes(x=day_bike_count,
 
 ```{r trial 10}
 trialdf15 <- df%>% 
-  select(date, rented_bike_count, solar_radiation_mj_m2)%>% 
+  select(date, rented_bike_count, solar_radiation_mj_m2, seasons)%>% 
   group_by(date) %>%
   mutate(
     hours_of_sunlight=sum(solar_radiation_mj_m2 > 0, na.rm = TRUE),
@@ -792,3 +793,22 @@ collect_metrics(dwb_fit_rs2, summarize = FALSE) %>%
 
 
 ```
+
+```{r weather and season}
+temp_seasons <- df %>%
+  group_by(seasons) %>%
+  summarise(avg_temp = mean(temperature_c))
+
+ggplot(temp_seasons, mapping = aes(x = seasons, y = avg_temp)) +
+  geom_col(fill = "skyblue")
+
+sun_seasons <- trialdf15 %>%
+  group_by(seasons) %>%
+  summarise(avg_sun = mean(hours_of_sunlight))
+
+ggplot(sun_seasons, mapping = aes(x = seasons, y = avg_sun)) +
+  geom_col(fill = "gold1")
+```
+
+
+
