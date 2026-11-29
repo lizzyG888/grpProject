@@ -189,11 +189,22 @@ Hence, we decided not to include it in the final model &lt;br&gt;
 &lt;/div&gt;
 
 ---
-# Single Predictor Models
 
+class: inverse, middle
+## Singular Predictor Models
 ---
 
-&lt;img src="presentation_files/figure-html/trial 16 - model 1 assessment-1.png" alt="" width="75%" /&gt;
+class: inverse, center
+
+
+
+
+
+
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="img/tempfit.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+&lt;/div&gt;
+
 
 $$
 D_E = 8906.8 + 621.3T_M
@@ -202,9 +213,21 @@ $$
 `\(D_E =\)` Estimated Daily Demand  
 `\(T_M =\)` Daylight hours
 
+
+The residuals are not randomly distributed around zero with a cone shape &lt;br&gt;  
+These patterns suggest that the linear model does not provide a particularly good fit &lt;br&gt;
+
 ---
 
-&lt;img src="presentation_files/figure-html/humidity predictor-1.png" alt="" width="75%" /&gt;
+class: inverse, center
+
+
+
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="img/humfit.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+&lt;/div&gt;
+
+
 $$
 D_E = 15764.1 + 16.7H_M
 $$
@@ -212,20 +235,51 @@ $$
 `\(D_E =\)` Estimated Daily Demand  
 `\(H_M =\)` Mean Daily Humidity 
 
+The R squared value for this model is 0.0007 showing that this model is not a good fit &lt;br&gt; 
+Comparing the residual plot with the linear graph we see that there is little to no correlation between the two &lt;br&gt; 
+This led to the residuals being randomly scattered around zero with no discernible pattern &lt;br&gt;  
+
+
 ---
 
-&lt;img src="presentation_files/figure-html/sunlight predictor-1.png" alt="" width="80%" /&gt;
+class: inverse, center
 
----
 
-&lt;img src="presentation_files/figure-html/residual for sunlight-1.png" alt="" width="75%" /&gt;
+
+
+
+&lt;div style="display: flex; gap: 25px;"&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/sunfit1.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
+
+As the variable hours of sunlight is of the discrete integer data type, so we used geom.jitter &lt;br&gt;
+The variable was derived from the given variable solar radiation &lt;br&gt;
+From the linear model values are concentrated between 8 to 16 hours which also causes the residuals to be concentrated around the corresponding values of the bike demand &lt;br&gt;
+
+&lt;/div&gt;
+
+&lt;div style="width: 50%;"&gt;
+
+&lt;img src="img/sunfit2.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
 $$
 D_E = -25387.0 + 3461.6S_H
 $$
 
-`\(D_E =\)` Estimated Daily Demand  
-`\(S_H =\)` Daylight hours
+\(D_E =\) Estimated Daily Demand  &lt;br&gt;
+
+\(S_H =\) Daylight hours &lt;br&gt;
+ 
+  &lt;br&gt;
+ 
+The residuals are scattered around zero with a cone pattern which indicates that this model may not be a good fit for the data. &lt;br&gt;
+
+&lt;/div&gt;
+
+&lt;/div&gt;
+
 
 ---
 
@@ -234,35 +288,68 @@ class: inverse, middle, center
 # Multiple Predictor Models
 
 ---
-&lt;img src="presentation_files/figure-html/3 predictors-1.png" alt="" width="65%" /&gt;
 
-$$
-D_E = 5188.0 + 540.0T_M - 177.7H_M + 1236.7S_H
-$$
-Where:  
-`\(D_E =\)` Estimated Daily Demand  
-`\(T_M =\)` Mean Daily Temperature  
-`\(H_M =\)` Mean Daily Humidity  
-`\(S_H =\)` Daylight hours 
----
-&lt;img src="presentation_files/figure-html/2 predictors-1.png" alt="" width="65%" /&gt;
+class: inverse, center
+
+
+
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="img/fit_2.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+&lt;/div&gt;
+
 
 $$
 D_E = -9860.6 + 368.9T_M + 1799.8S_H
 $$
-Where:  
-`\(D_E =\)` Estimated Daily Demand  
+
+`\(D_E =\)` Estimated Daily Demand
 `\(T_M =\)` Mean Daily Temperature  
 `\(S_H =\)` Daylight hours
+
+This model takes into consideration only 2 variables &lt;br&gt;
+Test data R squared value of 0.626  &lt;br&gt;
+The adjusted R squared value for the test data is 0.618  &lt;br&gt;
+The RMSE value for the testing data in this model is 6486.3  &lt;br&gt;
+
+
 ---
+
+class: inverse, center
+
+
+
+&lt;div style="display: flex; justify-content: center;"&gt;
+  &lt;img src="img/fit_3.png" style="width: 165%; height: 300px; object-fit: contain;"&gt;
+&lt;/div&gt;
+
+
+$$
+D_E = 5188.0 + 540.0T_M - 177.7H_M + 1236.7S_H
+$$
+
+`\(D_E =\)` Estimated Daily Demand  
+`\(T_M =\)` Mean Daily Temperature  
+`\(H_M =\)` Mean Daily Humidity  
+`\(S_H =\)` Daylight hours 
+
+From the residual plot we can see a cone pattern implying that the model is not an ideal fit &lt;br&gt;
+Points are not randomly scattered around 0, so inconsistent variance &lt;br&gt;
+The adjusted R squared value must be used over the R squared value as it considers the number of predictors &lt;br&gt;
+The adjusted R squared value for the testing data for this model is 0.638 &lt;br&gt;
+The RMSE value for the testing data is 6285.3 &lt;br&gt;
+
+
+---
+
+class: inverse, middle
+## Comparing Singular Predictor Models
+---
+
 
 class: inverse, middle, center
 
 # Model Evaluation
 
----
-class: inverse, middle
-## Comparing Singular Predictor Models
 ---
 
 class: inverse, middle
