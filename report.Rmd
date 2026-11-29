@@ -140,7 +140,7 @@ We derived the following variables to be use in our analysis:
 ```{r table1, echo = FALSE}
 der_vars <- tibble(Variable = c("mean_hourly_bike", "temp_group", "day_bike_count", "mean_day_humidity", "mean_day_temp_c", "mean_day_rainfall", "hours_sunlight"), 
        Type = c( "numeric (double)", "factor with 7 levels", "numeric (integer)", "numeric (double)", " numeric (double)", "numeric (double)", "numeric (integer)"), 
-       Description = c("mean number of hourly rented bikes in a day", "temperature categorised into groups of range 10 degrees celcius", "total number of rented bikes in a day", "mean humidity in a day from hourly recordings", "mean temperature in a day from hourly recordings", "mean rainfall in a day from hourly recordings", "number of hours in a day where solar radiation > 0 ") )
+       Description = c("mean number of hourly rented bikes in a day", "temperature categorised into groups of range 10 degrees celcius", "total number of rented bikes in a day", "mean humidity in a day from hourly recordings", "mean temperature in a day from hourly recordings", "mean rainfall in a day from hourly recordings", "number of hours in a day where solar radiation >0 (ie. Daylight hours)") )
 
 kable(der_vars)
 

@@ -810,3 +810,5 @@ ggplot(sun_seasons, mapping = aes(x = seasons, y = avg_sun)) +
   geom_col(fill = "gold1")
 ```
 
+
+

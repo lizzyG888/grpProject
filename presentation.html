@@ -54,31 +54,23 @@ class: center, middle
 class: inverse, middle
 ## Why this question?
 &lt;p style="font-size: 28px;"&gt;
-We hypothesized that fluctuations in temperature, rainfall, humidity and sunlight had a large influence and measurable effect on the demand for bike rentals in Seoul. &lt;br&gt;
-With our question we aim to build a model predicting bike demand from these weather related factors.&lt;br&gt;
+We hypothesized that fluctuations in temperature, rainfall, humidity and daylight hours had a large influence and measurable effect on the demand for bike rentals in Seoul. &lt;br&gt;
+
+
+With our question we aim to explore the relationship between daily bike demand and weather in Seoul, and eventually build a suitable model predicting bike demand from these factors.&lt;br&gt;
 &lt;/p&gt;
 ---
 class: inverse, middle
-##Weather and Seasons
-
-&lt;div style="display: flex; gap: 25px;"&gt;
-
-&lt;div style="width: 50%;"&gt;
-
-&lt;img src="img/season_temp_plot.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
-
-&lt;/div&gt;
-
-&lt;div style="width: 50%;"&gt;
-
-&lt;img src="img/season_sun_plot.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
-
----
-class: inverse, middle
+##Applications:
 &lt;p style="font-size: 28px;"&gt;
-Such a model predicting variation on bike demand based on weather may be useful for different reasons: &lt;br&gt;
-City planners might make more informed decisions on resource allocation (eg. providing more bikes in a certain season).&lt;br&gt;
-Bike sharing businesses might adjust their pricing according to weather predictions or invest invest in bikes that perform better in a certain weather type.
+Such a model predicting variation in bike demand based on weather may be useful for different reasons: &lt;br&gt;
+
+
+City planners can make more informed decisions on resource allocation (eg. providing more bikes in a certain season).&lt;br&gt;
+Bike sharing businesses might adjust their pricing according to the season or invest in bikes that perform better in a certain weather type.
+
+
+A model like this may help optimize bike sharing systems in Seoul. 
 &lt;/p&gt;
 ---
 
@@ -86,6 +78,39 @@ class: inverse, center, middle
 
 # Data &amp; Variables
 
+---
+class: inverse, middle
+##Main Variables of Interest
+&lt;p style="font-size: 28px;"&gt;
+- Date
+- Rented Bike Count
+- Temperature
+- Humidity
+- Rainfall
+- Solar Radiation
+
+Others: Seasons, hour
+
+---
+class: inverse, middle
+##Cleaning &amp; new variables
+- When importing the dataset, we ran different functions to clean, identify any missing values and make suitable adjustments. For example, we converted the date variable into a string with format yyyy-mm-dd so it could be plotted in visualisations.
+
+
+``` r
+any(is.na(df))
+```
+
+```
+## [1] FALSE
+```
+- We also derived new variables for our analysis:
+   - Daily bike count
+   - Mean daily temperature
+   - Mean daily rainfall
+   - Mean daily humidity
+   - Daylight hours
+   - Others: temperature group, mean hourly bike count
 ---
 
 class: inverse, center, middle
@@ -175,7 +200,7 @@ D_E = 8906.8 + 621.3T_M
 $$
 
 `\(D_E =\)` Estimated Daily Demand  
-`\(T_M =\)` Daily Hours of Sunlight
+`\(T_M =\)` Daylight hours
 
 ---
 
@@ -200,7 +225,7 @@ D_E = -25387.0 + 3461.6S_H
 $$
 
 `\(D_E =\)` Estimated Daily Demand  
-`\(S_H =\)` Daily Hours of Sunlight
+`\(S_H =\)` Daylight hours
 
 ---
 
@@ -218,7 +243,7 @@ Where:
 `\(D_E =\)` Estimated Daily Demand  
 `\(T_M =\)` Mean Daily Temperature  
 `\(H_M =\)` Mean Daily Humidity  
-`\(S_H =\)` Daily Hours of Sunlight  
+`\(S_H =\)` Daylight hours 
 ---
 &lt;img src="presentation_files/figure-html/2 predictors-1.png" alt="" width="65%" /&gt;
 
@@ -228,7 +253,7 @@ $$
 Where:  
 `\(D_E =\)` Estimated Daily Demand  
 `\(T_M =\)` Mean Daily Temperature  
-`\(S_H =\)` Daily Hours of Sunlight  
+`\(S_H =\)` Daylight hours
 ---
 
 class: inverse, middle, center

@@ -151,49 +151,23 @@ class: center, middle
 class: inverse, middle
 ## Why this question?
 <p style="font-size: 28px;">
-We hypothesized that fluctuations in temperature, rainfall, humidity and sunlight had a large influence and measurable effect on the demand for bike rentals in Seoul. <br>
-With our question we aim to build a model predicting bike demand from these weather related factors.<br>
+We hypothesized that fluctuations in temperature, rainfall, humidity and daylight hours had a large influence and measurable effect on the demand for bike rentals in Seoul. <br>
+
+
+With our question we aim to explore the relationship between daily bike demand and weather in Seoul, and eventually build a suitable model predicting bike demand from these factors.<br>
 </p>
 ---
 class: inverse, middle
-##Weather and Seasons
-```{r season exploration, echo = FALSE, fig.width=10, fig.height=4, out.width="65%", message=FALSE, warning=FALSE }
-temp_seasons <- df %>%
-  group_by(seasons) %>%
-  summarise(avg_temp = mean(temperature_c))
-
-season_temp_plot <- ggplot(temp_seasons, mapping = aes(x = seasons, y = avg_temp)) +
-  geom_col(fill = "skyblue")
-
-sun_seasons <- df_sunlight %>%
-  group_by(seasons) %>%
-  summarise(avg_sun = mean(hours_of_sunlight))
-
-season_sun_plot <- ggplot(sun_seasons, mapping = aes(x = seasons, y = avg_sun)) +
-  geom_col(fill = "gold1")
-
-ggsave("season_temp_plot.png", season_temp_plot, width = 6, height = 4, dpi = 300)
-ggsave("season_sun_plot.png", season_sun_plot, width = 6, height = 4, dpi = 300)
-
-```
-<div style="display: flex; gap: 25px;">
-
-<div style="width: 50%;">
-
-<img src="img/season_temp_plot.png" style="width: 100%; height: 400px; object-fit: contain;">
-
-</div>
-
-<div style="width: 50%;">
-
-<img src="img/season_sun_plot.png" style="width: 100%; height: 400px; object-fit: contain;">
-
----
-class: inverse, middle
+##Applications:
 <p style="font-size: 28px;">
-Such a model predicting variation on bike demand based on weather may be useful for different reasons: <br>
-City planners might make more informed decisions on resource allocation (eg. providing more bikes in a certain season).<br>
-Bike sharing businesses might adjust their pricing according to weather predictions or invest invest in bikes that perform better in a certain weather type.
+Such a model predicting variation in bike demand based on weather may be useful for different reasons: <br>
+
+
+City planners can make more informed decisions on resource allocation (eg. providing more bikes in a certain season).<br>
+Bike sharing businesses might adjust their pricing according to the season or invest in bikes that perform better in a certain weather type.
+
+
+A model like this may help optimize bike sharing systems in Seoul. 
 </p>
 ---
 
@@ -201,6 +175,34 @@ class: inverse, center, middle
 
 # Data & Variables
 
+---
+class: inverse, middle
+##Main Variables of Interest
+<p style="font-size: 28px;">
+- Date
+- Rented Bike Count
+- Temperature
+- Humidity
+- Rainfall
+- Solar Radiation
+
+Others: Seasons, hour
+
+---
+class: inverse, middle
+##Cleaning & new variables
+- When importing the dataset, we ran different functions to clean, identify any missing values and make suitable adjustments. For example, we converted the date variable into a string with format yyyy-mm-dd so it could be plotted in visualisations.
+
+```{r missing values}
+any(is.na(df))
+```
+- We also derived new variables for our analysis:
+   - Daily bike count
+   - Mean daily temperature
+   - Mean daily rainfall
+   - Mean daily humidity
+   - Daylight hours
+   - Others: temperature group, mean hourly bike count
 ---
 
 class: inverse, center, middle
@@ -383,7 +385,7 @@ D_E = 8906.8 + 621.3T_M
 $$
 
 $D_E =$ Estimated Daily Demand  
-$T_M =$ Daily Hours of Sunlight
+$T_M =$ Daylight hours
 
 ---
 
@@ -421,7 +423,7 @@ ggplot(data = bike_sun_df, mapping = aes(x = hours_of_sunlight, y = day_bike_cou
 geom_smooth(method = "lm", colour = "skyblue", se = FALSE) +
   labs( x = "Hours of Sunlight",
         y = "Total Bike Count for a Day",
-        title = "Linear model for daily bike count\nfrom hours of sunlight") +
+        title = "Linear model for daily bike count\nfrom daylight hours") +
   theme_bw()
 
 
@@ -437,7 +439,7 @@ bike_sun_aug <- augment(bike_sun_fit$fit)
 ggplot(bike_sun_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_jitter(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Sunlight hours") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Daylight Hours") +
   theme_bw()
 
 ```
@@ -447,7 +449,7 @@ D_E = -25387.0 + 3461.6S_H
 $$
 
 $D_E =$ Estimated Daily Demand  
-$S_H =$ Daily Hours of Sunlight
+$S_H =$ Daylight hours
 
 ---
 
@@ -466,7 +468,7 @@ bike_all_fit <- linear_reg() %>%
 ggplot(bike_all_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_point(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature, Humidity, and Hours of Sunlight") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature, Humidity, and Daylight Hours") +
   theme_bw()
 ```
 
@@ -477,7 +479,7 @@ Where:
 $D_E =$ Estimated Daily Demand  
 $T_M =$ Mean Daily Temperature  
 $H_M =$ Mean Daily Humidity  
-$S_H =$ Daily Hours of Sunlight  
+$S_H =$ Daylight hours 
 ---
 ```{r 2 predictors, echo = FALSE, out.width="65%"}
 bike_2_fit <- linear_reg() %>% 
@@ -489,7 +491,7 @@ bike_2_fit <- linear_reg() %>%
 ggplot(bike_2_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
   geom_point(alpha = 0.5) +
   geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature and Hours of Sunlight") +
+  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand", subtitle = "from Temperature and Daylight Hours") +
   theme_bw()
 ```
 
@@ -499,7 +501,7 @@ $$
 Where:  
 $D_E =$ Estimated Daily Demand  
 $T_M =$ Mean Daily Temperature  
-$S_H =$ Daily Hours of Sunlight  
+$S_H =$ Daylight hours
 ---
 
 class: inverse, middle, center
