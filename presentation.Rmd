@@ -590,7 +590,7 @@ ggsave("img/fit_3.png", fit_3, width = 6, height = 4, dpi = 300)
 ```
 
 <div style="display: flex; justify-content: center;">
-  <img src="img/fit_3.png" style="width: 165%; height: 300px; object-fit: contain;">
+  <img src="img/fit_3.png" style="width: 175%; height: 350px; object-fit: contain;">
 </div>
 
 
@@ -605,7 +605,6 @@ $S_H =$ Daylight hours
 
 From the residual plot we can see a cone pattern implying that the model is not an ideal fit <br>
 Points are not randomly scattered around 0, so inconsistent variance <br>
-The adjusted R squared value must be used over the R squared value as it considers the number of predictors <br>
 The adjusted R squared value for the testing data for this model is 0.638 <br>
 The RMSE value for the testing data is 6285.3 <br>
 
