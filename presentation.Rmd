@@ -147,27 +147,17 @@ class: center, middle
 
 ## To what extent can variation in bike demand throughout the year in Seoul be attributed to changes in weather?
 
+###Dataset:  Seoul Bike Sharing Demand
+
 ---
+
 class: inverse, middle
-## Why this question?
+### Why this question?
 <p style="font-size: 28px;">
-We hypothesized that fluctuations in temperature, rainfall, humidity and daylight hours had a large influence and measurable effect on the demand for bike rentals in Seoul. <br>
+- Hypothesis: fluctuations in temperature, rainfall, humidity and daylight hours had a large influence on the demand for bike rentals. <br>
 
-
-With our question we aim to explore the relationship between daily bike demand and weather in Seoul, and eventually build a suitable model predicting bike demand from these factors.<br>
-</p>
----
-class: inverse, middle
-##Applications:
-<p style="font-size: 28px;">
-Such a model predicting variation in bike demand based on weather may be useful for different reasons: <br>
-
-
-City planners can make more informed decisions on resource allocation (eg. providing more bikes in a certain season).<br>
-Bike sharing businesses might adjust their pricing according to the season or invest in bikes that perform better in a certain weather type.
-
-
-A model like this may help optimize bike sharing systems in Seoul. 
+- Applications: resource allocation, designing infrastructure, adjusting prices
+<br>
 </p>
 ---
 
@@ -177,7 +167,11 @@ class: inverse, center, middle
 
 ---
 class: inverse, middle
-##Main Variables of Interest
+###Data set
+<p style="font-size: 28px;">
+8760 recordings of public bikes rented per hour every day for year, along with weather data.
+
+###Main Variables of Interest
 <p style="font-size: 28px;">
 - Date
 - Rented Bike Count
@@ -191,20 +185,22 @@ Others: Seasons, hour
 ---
 class: inverse, middle
 ##Cleaning & new variables
-- When importing the dataset, we ran different functions to clean, identify any missing values and make suitable adjustments. For example, we converted the date variable into a string with format yyyy-mm-dd so it could be plotted in visualisations.
+<p style="font-size: 28px;">
+- We ran different functions to clean, identify any missing values and make suitable adjustments. For example :
 
 ```{r missing values}
 any(is.na(df))
 ```
-- We also derived new variables for our analysis:
+
+- We also derived new variables:
    - Daily bike count
    - Mean daily temperature
    - Mean daily rainfall
    - Mean daily humidity
    - Daylight hours
    - Others: temperature group, mean hourly bike count
----
 
+----
 class: inverse, center, middle
 
 # Visualizations & Exploratory Analysis
@@ -302,8 +298,8 @@ ggsave("humidity.png", humidity, width = 6, height = 4, dpi = 300)
   <img src="img/humidity.png" style="width: 175%; height: 400px; object-fit: contain;">
 </div>
 At first glance it appears that bike demand and humidity rise and fall simultaneously <br>
-However, we see that there is no discernible pattern for humidity and hence a very correlation between the two <br>
-This is further seen as the pearson correlation coefficient is only 0.028 <br>
+However, we see that there is no discernible pattern for humidity and hence a very small correlation between the two <br>
+Pearson correlation coefficient is only 0.028 <br>
 ---
 
 class: inverse, center
@@ -341,9 +337,9 @@ ggsave("rainbox.png", rainbox, width = 6, height = 4, dpi = 300)
 
 <img src="img/rainfall.png" style="width: 100%; height: 400px; object-fit: contain;">
 
-It appears that there is no visible relationship between the demand for bikes and rainfall <br>
+It appears that there is no visible relationship between the renting of bikes and rainfall <br>
 Rainfall remains low and constant throughout the year <br>
-The Pearson correlation coefficient of -0.214 tells us there is a negative, weak relationship between the two <br>
+The Pearson correlation coefficient -0.214 tells us there is a negative, weak relationship between the two <br>
 
 </div>
 
