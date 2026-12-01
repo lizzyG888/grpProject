@@ -221,7 +221,8 @@ ggplot(data = df_temp_mean, aes(x = temp_grp, y = mean_bike_count, fill = "salmo
   theme_bw()+
   labs(x = "Temperature group (degrees celsius)",
        y = "Mean Number of Rented Bikes per Hour", 
-       title = "Mean Number of Bikes Demanded for Temperature Groups per Hour")+
+       title = "Mean Hourly Rented Bikes",
+       subtitle = "by temperature group")+
   theme(legend.position = "none")
 ```
 
