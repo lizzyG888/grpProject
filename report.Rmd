@@ -114,18 +114,12 @@ tempdf <- left_join(humid_temp, df_bike_rain, by = c("date", "day_bike_count"))
 
 ## Research Question
 
-Our research question, ‘To what extent can variation in bike demand throughout the year in Seoul be attributed to changes in weather?’ aims to explore and model how different weather related factors affect fluctuations in bike demand in Seoul from the given data frame. This question might be of interest to local governing bodies when designing infrastructure or bike sharing companies that might want to optimise pricing and distribution of bikes.
+Our research question, ‘To what extent can variation in bike demand throughout the year in Seoul be attributed to changes in weather?’ aims to explore and model how different weather related factors affect fluctuations in bike demand in Seoul. This question might be of interest to local governing bodies when designing infrastructure or bike sharing companies that might want to optimise pricing and distribution of bikes.
 
 
 ## Data
 
-Briefly describe your dataset here - include a description of the key variables you will be investigating. 
-Include a citation for your data. 
-See http://libraryguides.vu.edu.au/c.php?g=386501&p=4347840 for guidance on proper citation for datasets. 
-If you got your data off the web, make sure to state the retrieval date.
-
-
-Our investigation uses the Seoul Bike Sharing Demand dataset by UC Irvine Machine Learning Repository with 14 variables and 8760 observations, consisting of readings over every hour of every day between the dates 01/12/2017 and 30/11/2018. 
+Our investigation uses the Seoul Bike Sharing Demand dataset by UC Irvine Machine Learning Repository with 14 variables and 8760 observations, consisting of readings over every hour of every day between 01/12/2017 and 30/11/2018. 
 
 We used the following variables in the initial dataset in our exploration:
 
@@ -136,7 +130,7 @@ kable(key_vars)
 
 ```
 
-We derived the following variables to be use in our analysis:
+We derived the following variables to be used in our analysis:
 ```{r table1, echo = FALSE}
 der_vars <- tibble(Variable = c("mean_hourly_bike", "temp_group", "day_bike_count", "mean_day_humidity", "mean_day_temp_c", "mean_day_rainfall", "hours_sunlight"), 
        Type = c( "numeric (double)", "factor with 7 levels", "numeric (integer)", "numeric (double)", " numeric (double)", "numeric (double)", "numeric (integer)"), 
@@ -147,17 +141,12 @@ kable(der_vars)
 ```
 
 
-## Findings
-If you want to use a word count addin, you can install this by copying and pasting the following into RStudio:
-
-`devtools::install_github("benmarwick/wordcountaddin", type = "source", dependencies = TRUE)`
-
 ### Assumptions and Limitations:
-When importing the dataset from excel into the R Studio project, the Date variable data type was converted into string rather than retaining its original format, so we performed data cleaning and transformation (in the form of as.Date()) to ensure all variables were suitable for analysis and effective plotting of data.
+When importing the dataset from excel, the Date variable data type was converted into string rather than retaining its original format, so we performed data cleaning and transformation (in the form of as.Date()) to ensure all variables were suitable for analysis and effective visualisation.
 
-Since we decided to measure the influence of predictors on a bike demand (a numerical variable), we were limited to using linear regression when it came to modelling as logistic regression is only suitable for predicting categorical variables. 
+Since we decided to measure the influence of predictors on bike demand (a numerical variable), we were limited to using linear regression when modelling as logistic regression is only suitable for predicting categorical variables. 
 
-During the exploration of the data it seemed there might be some anomalous values in our outcome variable, such as several days with a 0 rented bike count at all hours or some extremely high counts at some hours. However, after reviewing a boxplot below of all hourly rented bike counts, we decided to keep these values in our analysis as it would not make sense to remove the high bike counts.
+During the exploration of the data it seemed there might be some anomalous values in our outcome variable, such as several days with hours that have a 0 rented bike count or some extremely high counts. However, after reviewing a boxplot below of all hourly rented bike counts, we decided to keep these values in our analysis as it would not make sense to remove the high bike counts.
 
 ```{r boxplot, echo = FALSE}
 ggplot(data = df, mapping = aes(x = rented_bike_count))+
@@ -218,12 +207,12 @@ ggplot() +
 
 ```
 
-Both graphs illustrate the relationship between number of rented bikes and temperature throughout the year, except that Figure 1 examines the overall trend across the whole year whereas Figure 2 separates the data into four seasons, allowing seasonal variations to be explored and viewed in greater detail. Both graphs show that generally as temperature increases, so does bike demand implying that there is a relationship between warmer weather and greater demand for rental bikes. 
+Both graphs illustrate the relationship between number of rented bikes and temperature throughout the year, except that Figure 1 examines the overall trend across the whole year whereas Figure 2 separates the data into seasons, allowing seasonal variations to be explored in greater detail. Both graphs show that generally as temperature increases, so does bike demand implying that there is a relationship between warmer weather and greater demand for rental bikes. 
 
-Although the graphs suggest an association, this does not prove that temperature directly influences bike rental demand as correlation does not imply causation.
-The Pearson correlation coefficient for Figure 1 was calculated to be 0.69982 to 5 significant figures, suggesting a moderately strong linear relationship between the two variables, supporting the relationship deduced from the first graph; however the value is not strong enough for temperature to be the only variable affecting bike rental demand. 
+Although the graphs suggest an association, this doesn't prove that temperature directly influences bike rental demand as correlation doesn't imply causation.
+The Pearson correlation coefficient (PCC) for Figure 1 is 0.69982 5s.f., suggesting a moderately strong linear relationship between the two variables, supporting the relationship deduced from the first graph; however the value is not strong enough for temperature to be the only variable affecting bike rental demand. 
 
-This can be further attested to by the graph below which measures the mean bike count for each temperature group:
+This can be further attested to by the graph below:
 
 ```{r temp bar, echo = FALSE}
 
@@ -231,8 +220,8 @@ ggplot(data = df_temp_mean, aes(x = temp_grp, y = mean_bike_count, fill = "salmo
   geom_col()+
   theme_bw()+
   labs(x = "Temperature group (degrees celsius)",
-       y = "Number of Rented Bikes", 
-       title = "Rented bike count by temperature group")+
+       y = "Mean Number of Rented Bikes per Hour", 
+       title = "Mean Number of Bikes Demanded for Temperature Groups per Hour")+
   theme(legend.position = "none")
 ```
 
@@ -261,7 +250,7 @@ ggplot(df_bike_humid, aes(x = date)) +
 
 df_bike_humid %>% summarise(Correlation = cor(day_bike_count, mean_day_humidity))
 ```
-Here, we observed the relationship between the number of bikes rented daily and the mean humidity of that day. In the above figure, both graphs peak and fall at around the same time, following similar trends implying that as mean humidity increases the number of bikes demanded in a day increases as well. However, while the data points for the number of rented bikes remain, for the most part, close to their associated graph, we can see that the data points for humidity rarely follow the plotted line. This tells us that humidity does not follow a recognisable trend over the year leading its graph to be underfitted. Additionally, the pearson correlation coefficient of 0.028 tells us that there is a positive but very weak correlation between humidity and number of bikes demanded in a day.
+Here, we observed the relationship between the number of bikes rented daily and the mean humidity of that day. In the above figure, both graphs peak and fall at around the same time, following similar trends implying that as mean humidity increases the number of bikes demanded in a day increases as well. However, while the data points for the number of rented bikes remain, for the most part, close to their associated graph, we can see that the data points for humidity rarely follow the plotted line. This tells us that humidity does not follow a recognisable trend over the year leading its graph to be underfitted. Additionally, the PCC of 0.028 tells us that there is a positive but very weak correlation between humidity and number of bikes demanded in a day.
 
 #### 3. Rainfall and Bike Demand
 
@@ -288,7 +277,7 @@ df_bike_rain %>% summarise(Correlation = cor(day_bike_count, mean_day_rainfall))
 
 ```
 
-Above, we plotted the graphs for the number of rented bikes in a day and the mean rainfall for that day measured in millimeters. From the graphs it appears that there is no visible relationship between the demand for bikes and rainfall, as the demand rises and falls as rainfall remains almost constant at low levels with few exceptions. This is seen in a low Pearson correlation coefficient of -0.214 which tells us there is a negative and weak relationship between rainfall and bikes demanded. The boxplot below shows that most, if not, all of the non-zero values in the rainfall variable are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall. Hence, we decided not to include rainfall as a predictor in our models.
+Above, we plotted the graphs for the number of rented bikes in a day and the mean rainfall for that day measured in millimeters. From the graphs it appears that there is no visible relationship between the demand for bikes and rainfall, as the demand rises and falls as rainfall remains almost constant at low levels with few exceptions. This is seen in a low PCC of -0.214 which tells us there is a negative and weak relationship between rainfall and bikes demanded. The boxplot below shows that most, if not, all of the non-zero values in the rainfall variable are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall. Hence, we decided not to include rainfall as a predictor in our models.
 
 ```{r rain boxplot, echo = FALSE}
 
@@ -390,7 +379,7 @@ $D_E =$ Estimated Daily Demand
 $S_H =$ Daily Hours of Sunlight
 
 As the variable hours of sunlight is of the discrete integer data type, we can treat this as categorical and hence we use geom.jitter in the residual model to easily interpret the data.
-From the linear model we can see that the values are concentrated between 8 to 16 hours which also causes the residuals to be concentrated around the corresponding values of the bike demand. However, in that range, the residuals are scattered around zero with no visible pattern which indicates that this model is a good fit for the data.
+From the linear model we can see that the values are concentrated between 8 to 16 hours which also causes the residuals to be concentrated around the corresponding values of the bike demand. However, in that range, the residuals are scattered around zero with a visible cone pattern which indicates that this model isn't a good fit for the data.
 
 
 #### 4. Multiple Predictors: Temperature and Hours of Sunlight
