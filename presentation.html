@@ -4,7 +4,7 @@
     <title>Impacts of Weather on Bike Demand in Seoul!</title>
     <meta charset="utf-8" />
     <meta name="author" content="by Group 34: Ella Hoang-Elcome, Lizzy Goh and Parinoor Sekhon" />
-    <meta name="date" content="2026-11-30" />
+    <meta name="date" content="2026-12-01" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-11-30
+### 2026-12-01
 ]
 
 ---
@@ -111,6 +111,7 @@ any(is.na(df))
    - Mean daily humidity
    - Daylight hours
    - Others: temperature group, mean hourly bike count
+   
 ---
 
 class: inverse, center, middle
@@ -202,7 +203,7 @@ class: inverse, center
 
 
 &lt;div style="display: flex; justify-content: center;"&gt;
-  &lt;img src="img/tempfit.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+  &lt;img src="img/tempfit.png" style="width: 185%; height: 450px; object-fit: contain;"&gt;
 &lt;/div&gt;
 
 
@@ -211,11 +212,10 @@ D_E = 8906.8 + 621.3T_M
 $$
 
 `\(D_E =\)` Estimated Daily Demand  
-`\(T_M =\)` Daylight hours
+`\(T_M =\)` Mean Temperature
 
 
 The residuals are not randomly distributed around zero with a cone shape &lt;br&gt;  
-These patterns suggest that the linear model does not provide a particularly good fit &lt;br&gt;
 
 ---
 
@@ -224,7 +224,7 @@ class: inverse, center
 
 
 &lt;div style="display: flex; justify-content: center;"&gt;
-  &lt;img src="img/humfit.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
+  &lt;img src="img/humfit.png" style="width: 185%; height: 450px; object-fit: contain;"&gt;
 &lt;/div&gt;
 
 
@@ -235,9 +235,7 @@ $$
 `\(D_E =\)` Estimated Daily Demand  
 `\(H_M =\)` Mean Daily Humidity 
 
-The R squared value for this model is 0.0007 showing that this model is not a good fit &lt;br&gt; 
-Comparing the residual plot with the linear graph we see that there is little to no correlation between the two &lt;br&gt; 
-This led to the residuals being randomly scattered around zero with no discernible pattern &lt;br&gt;  
+R squared = 0.0007 &lt;br&gt; 
 
 
 ---
@@ -254,9 +252,8 @@ class: inverse, center
 
 &lt;img src="img/sunfit1.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
-As the variable hours of sunlight is of the discrete integer data type, so we used geom.jitter &lt;br&gt;
 The variable was derived from the given variable solar radiation &lt;br&gt;
-From the linear model values are concentrated between 8 to 16 hours which also causes the residuals to be concentrated around the corresponding values of the bike demand &lt;br&gt;
+
 
 &lt;/div&gt;
 
@@ -274,7 +271,7 @@ $$
  
   &lt;br&gt;
  
-The residuals are scattered around zero with a cone pattern which indicates that this model may not be a good fit for the data. &lt;br&gt;
+The residuals are scattered around zero with a cone pattern &lt;br&gt;
 
 &lt;/div&gt;
 
@@ -307,9 +304,9 @@ $$
 `\(S_H =\)` Daylight hours
 
 This model takes into consideration only 2 variables &lt;br&gt;
-Test data R squared value of 0.626  &lt;br&gt;
-The adjusted R squared value for the test data is 0.618  &lt;br&gt;
-The RMSE value for the testing data in this model is 6486.3  &lt;br&gt;
+Test data R squared = 0.626  &lt;br&gt;
+The adjusted R squared value for the test data = 0.618  &lt;br&gt;
+The RMSE value for the testing data in this model = 6486.3  &lt;br&gt;
 
 
 ---
@@ -332,18 +329,13 @@ $$
 `\(H_M =\)` Mean Daily Humidity  
 `\(S_H =\)` Daylight hours 
 
-From the residual plot we can see a cone pattern implying that the model is not an ideal fit &lt;br&gt;
+From the residual plot we can see a cone pattern &lt;br&gt;
 Points are not randomly scattered around 0, so inconsistent variance &lt;br&gt;
-The adjusted R squared value for the testing data for this model is 0.638 &lt;br&gt;
-The RMSE value for the testing data is 6285.3 &lt;br&gt;
+The adjusted R squared value for the testing data for this model = 0.638 &lt;br&gt;
+The RMSE value for the testing data = 6285.3 &lt;br&gt;
 
 
 ---
-
-class: inverse, middle
-## Comparing Singular Predictor Models
----
-
 
 class: inverse, middle, center
 

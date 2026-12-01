@@ -203,6 +203,7 @@ any(is.na(df))
    - Mean daily humidity
    - Daylight hours
    - Others: temperature group, mean hourly bike count
+   
 ---
 
 class: inverse, center, middle
@@ -245,8 +246,7 @@ tempgroup <- ggplot(data = df_temp_mean, aes(x = temp_grp, y = mean_bike_count, 
        title = "Bikes Demanded for Temperature Groups")+
   theme(legend.position = "none")
 
-ggsave("temperature.png", temperature, width = 6, height = 4, dpi = 300)
-ggsave("tempgroup.png", tempgroup, width = 6, height = 4, dpi = 300)
+
 
 ```
 
@@ -294,7 +294,7 @@ humidity <- ggplot(df_bike_humid, aes(x = date)) +
     axis.title.y = element_text(color = "hotpink", size=13),
     axis.title.y.right = element_text(color = "chartreuse4", size=13)
   )
-ggsave("humidity.png", humidity, width = 6, height = 4, dpi = 300)
+
 
 ```
 
@@ -330,8 +330,6 @@ rainfall <- ggplot(df_bike_rain, aes(x = date)) +
 rainbox <- ggplot(data = df, mapping = aes(x = rainfall_mm))+
   geom_boxplot()
 
-ggsave("rainfall.png", rainfall, width = 6, height = 4, dpi = 300)
-ggsave("rainbox.png", rainbox, width = 6, height = 4, dpi = 300)
 
 ```
 
@@ -383,7 +381,7 @@ tempfit <- ggplot(bike_temp_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
 #glance(bike_temp_fit)
 
 dir.create("img", showWarnings = FALSE)
-ggsave("img/tempfit.png", tempfit, width = 6, height = 4, dpi = 300)
+
 
 ```
 
@@ -391,7 +389,7 @@ ggsave("img/tempfit.png", tempfit, width = 6, height = 4, dpi = 300)
 
 
 <div style="display: flex; justify-content: center;">
-  <img src="img/tempfit.png" style="width: 175%; height: 400px; object-fit: contain;">
+  <img src="img/tempfit.png" style="width: 185%; height: 450px; object-fit: contain;">
 </div>
 
 
@@ -400,11 +398,10 @@ D_E = 8906.8 + 621.3T_M
 $$
 
 $D_E =$ Estimated Daily Demand  
-$T_M =$ Daylight hours
+$T_M =$ Mean Temperature
 
 
 The residuals are not randomly distributed around zero with a cone shape <br>  
-These patterns suggest that the linear model does not provide a particularly good fit <br>
 
 ---
 
@@ -424,13 +421,13 @@ humfit <- ggplot(bike_humid_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
   theme_bw()
 
 dir.create("img", showWarnings = FALSE)
-ggsave("img/humfit.png", humfit, width = 6, height = 4, dpi = 300)
+
 
 
 ```
 
 <div style="display: flex; justify-content: center;">
-  <img src="img/humfit.png" style="width: 175%; height: 400px; object-fit: contain;">
+  <img src="img/humfit.png" style="width: 185%; height: 450px; object-fit: contain;">
 </div>
 
 
@@ -441,9 +438,7 @@ $$
 $D_E =$ Estimated Daily Demand  
 $H_M =$ Mean Daily Humidity 
 
-The R squared value for this model is 0.0007 showing that this model is not a good fit <br> 
-Comparing the residual plot with the linear graph we see that there is little to no correlation between the two <br> 
-This led to the residuals being randomly scattered around zero with no discernible pattern <br>  
+R squared = 0.0007 <br> 
 
 
 ---
@@ -474,8 +469,7 @@ sunfit2 <- ggplot(bike_sun_aug, mapping = aes(x = .fitted, y = .resid)) +
 
 dir.create("img", showWarnings = FALSE)
 
-ggsave("img/sunfit1.png", sunfit1, width = 6, height = 4, dpi = 300)
-ggsave("img/sunfit2.png", sunfit2, width = 6, height = 4, dpi = 300)
+
 
 ```
 
@@ -487,9 +481,8 @@ ggsave("img/sunfit2.png", sunfit2, width = 6, height = 4, dpi = 300)
 
 <img src="img/sunfit1.png" style="width: 100%; height: 400px; object-fit: contain;">
 
-As the variable hours of sunlight is of the discrete integer data type, so we used geom.jitter <br>
 The variable was derived from the given variable solar radiation <br>
-From the linear model values are concentrated between 8 to 16 hours which also causes the residuals to be concentrated around the corresponding values of the bike demand <br>
+
 
 </div>
 
@@ -507,7 +500,7 @@ $$
  
   <br>
  
-The residuals are scattered around zero with a cone pattern which indicates that this model may not be a good fit for the data. <br>
+The residuals are scattered around zero with a cone pattern <br>
 
 </div>
 
@@ -540,7 +533,7 @@ fit_2 <- ggplot(bike_2_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
 
 
 dir.create("img", showWarnings = FALSE)
-ggsave("img/fit_2.png", fit_2, width = 6, height = 4, dpi = 300)
+
 
 
 ```
@@ -559,9 +552,9 @@ $T_M =$ Mean Daily Temperature
 $S_H =$ Daylight hours
 
 This model takes into consideration only 2 variables <br>
-Test data R squared value of 0.626  <br>
-The adjusted R squared value for the test data is 0.618  <br>
-The RMSE value for the testing data in this model is 6486.3  <br>
+Test data R squared = 0.626  <br>
+The adjusted R squared value for the test data = 0.618  <br>
+The RMSE value for the testing data in this model = 6486.3  <br>
 
 
 ---
@@ -583,7 +576,6 @@ fit_3 <- ggplot(bike_all_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
 
 
 dir.create("img", showWarnings = FALSE)
-ggsave("img/fit_3.png", fit_3, width = 6, height = 4, dpi = 300)
 
 
 
@@ -603,18 +595,13 @@ $T_M =$ Mean Daily Temperature
 $H_M =$ Mean Daily Humidity  
 $S_H =$ Daylight hours 
 
-From the residual plot we can see a cone pattern implying that the model is not an ideal fit <br>
+From the residual plot we can see a cone pattern <br>
 Points are not randomly scattered around 0, so inconsistent variance <br>
-The adjusted R squared value for the testing data for this model is 0.638 <br>
-The RMSE value for the testing data is 6285.3 <br>
+The adjusted R squared value for the testing data for this model = 0.638 <br>
+The RMSE value for the testing data = 6285.3 <br>
 
 
 ---
-
-class: inverse, middle
-## Comparing Singular Predictor Models
----
-
 
 class: inverse, middle, center
 
