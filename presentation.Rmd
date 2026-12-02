@@ -605,8 +605,8 @@ Model 1: The 3 predictor model <br>
 Adjusted R squared value: model 1 is a suitable fit as its adjusted R squared value is larger, it can explain more of the variation in bike demand. <br>
 RMSE: Model 1 has a smaller RMSE value, demonstrating that it has less error and a higher prediction accuracy. <br>
 5-Fold Cross Validation: <br>
-    2 predictor model: average R Squared value across the folds = 7133.2, the RMSE value = 0.492 <br>
-    3 predictor model: average R Squared value across the folds = 6712.5, the RMSE value is 0.551. <br>
+    2 predictor model: average R Squared value across the folds = 0.492, the RMSE value = 7133.2 <br>
+    3 predictor model: average R Squared value across the folds = 0.551, the RMSE value is 6712.5 <br>
     The 3 predictor model on average performs better<br>
 </p>
 ---
