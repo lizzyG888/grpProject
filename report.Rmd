@@ -322,7 +322,7 @@ $H_M =$ Mean Daily Humidity
 $S_H =$ Daylight Hours  
 From the residual plot we can see that generally, as predicted bike demand increases the residuals increase. Additionally the residuals are not randomly scattered around 0; there is a fan shape present in the residual plot which indicates that the assumption of constant variance is violated. Overall, this model might not be an ideal fit as we cannot accurately estimate the expected daily bike demand.
 
-We moved explore more models as we try to find one with a more suitable fit. The adjusted R squared value must be used over the R squared value for complexity’s sake as it considers the number of predictors. 
+We explored more models as we try to find one with a more suitable fit. The adjusted R squared value must be used over the R squared value for complexity’s sake as it considers the number of predictors. 
 
 For this model, the adjusted R squared value for the testing data is 0.638 and the RMSE value for the testing data is 6285.3. This latter value is 17.9% of the bike count range in the testing data, so the model's prediction are generally off by this percentage of the spread of the data.
 
@@ -436,6 +436,7 @@ Additionally, we have made use of some AI, such as ChatGPT to help generate idea
 ## References and Links
 UC Irvine Machine Learning Repository. Seoul Bike Sharing Demand. Retrieved October 18, 2026, from 
 https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand
-Our GitHUub Repository
+
+Our GitHub Repository
 https://github.com/lizzyG888/grpProject.git 
 
