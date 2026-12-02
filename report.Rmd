@@ -414,7 +414,9 @@ From the given data, we saw no immediate ethics concerns as none of the data is 
 Moreover, as we set a seed and make use of workflows, our models are easily reproducible as random processes such as splits produce consistent results every time our code is run.
 Additionally, we have made use of some AI, such as ChatGPT to help generate ideas for our initial research question and to create a timetable to pace our workload to ensure we finish the project on schedule.
 
-## References
+## References and Links
 UC Irvine Machine Learning Repository. Seoul Bike Sharing Demand. Retrieved October 18, 2026, from 
 https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand
+Our GitHUub Repository
+https://github.com/lizzyG888/grpProject.git 
 
