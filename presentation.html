@@ -128,15 +128,13 @@ class: inverse, center
 &lt;img src="img/temperature.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
 The Pearson correlation coefficient was calculated to be 0.69982 to 5 significant figures &lt;br&gt;
-Both values are seen to rise and fall similarly &lt;br&gt; 
-We see a positive, moderate correlation between temperature and bike demand &lt;br&gt;
+
 &lt;/div&gt;
 
 &lt;div style="width: 50%;"&gt;
 
 &lt;img src="img/tempgroup.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
-This can be seen easily through the bar chart above &lt;br&gt;
 While these figures only demonstrate correlation, its influence on variation in demand can be seen later on in the model with temperature as a singular predictor &lt;br&gt;
 
 &lt;/div&gt;
@@ -152,8 +150,8 @@ class: inverse, center
 &lt;div style="display: flex; justify-content: center;"&gt;
   &lt;img src="img/humidity.png" style="width: 175%; height: 400px; object-fit: contain;"&gt;
 &lt;/div&gt;
-At first glance it appears that bike demand and humidity rise and fall simultaneously &lt;br&gt;
-However, we see that there is no discernible pattern for humidity and hence a very small correlation between the two &lt;br&gt;
+
+There is no discernible pattern for humidity and hence a very small correlation between the two &lt;br&gt;
 Pearson correlation coefficient is only 0.028 &lt;br&gt;
 ---
 
@@ -168,9 +166,9 @@ class: inverse, center
 
 &lt;img src="img/rainfall.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
-It appears that there is no visible relationship between the renting of bikes and rainfall &lt;br&gt;
+No visible relationship between the renting of bikes and rainfall &lt;br&gt;
 Rainfall remains low and constant throughout the year &lt;br&gt;
-The Pearson correlation coefficient -0.214 tells us there is a negative, weak relationship between the two &lt;br&gt;
+The Pearson correlation coefficient -0.214 &lt;br&gt;
 
 &lt;/div&gt;
 
@@ -178,8 +176,8 @@ The Pearson correlation coefficient -0.214 tells us there is a negative, weak re
 
 &lt;img src="img/rainbox.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
 
-The above graph shows that most, if not, all of the non-zero values for rainfall are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall &lt;br&gt;
-Hence, we decided not to include it in the final model &lt;br&gt;
+All of the non-zero values are anomalous &lt;br&gt;
+We decided not to include it in the final model &lt;br&gt;
 
 &lt;/div&gt;
 
@@ -189,29 +187,6 @@ Hence, we decided not to include it in the final model &lt;br&gt;
 
 class: inverse, middle
 ## Singular Predictor Models
----
-
-class: inverse, center
-
-
-
-
-
-
-&lt;div style="display: flex; justify-content: center;"&gt;
-  &lt;img src="img/tempfit.png" style="width: 185%; height: 450px; object-fit: contain;"&gt;
-&lt;/div&gt;
-
-
-$$
-D_E = 8906.8 + 621.3T_M
-$$
-
-`\(D_E =\)` Estimated Daily Demand  
-`\(T_M =\)` Mean Temperature
-
-
-The residuals are not randomly distributed around zero with a cone shape &lt;br&gt;  
 
 ---
 
@@ -232,46 +207,6 @@ $$
 `\(H_M =\)` Mean Daily Humidity 
 
 R squared = 0.0007 &lt;br&gt; 
-
-
----
-
-class: inverse, center
-
-
-
-
-
-&lt;div style="display: flex; gap: 25px;"&gt;
-
-&lt;div style="width: 50%;"&gt;
-
-&lt;img src="img/sunfit1.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
-
-The variable was derived from the given variable solar radiation &lt;br&gt;
-
-
-&lt;/div&gt;
-
-&lt;div style="width: 50%;"&gt;
-
-&lt;img src="img/sunfit2.png" style="width: 100%; height: 400px; object-fit: contain;"&gt;
-
-$$
-D_E = -25387.0 + 3461.6S_H
-$$
-
-\(D_E =\) Estimated Daily Demand  &lt;br&gt;
-
-\(S_H =\) Daylight hours &lt;br&gt;
- 
-  &lt;br&gt;
- 
-The residuals are scattered around zero with a cone pattern &lt;br&gt;
-
-&lt;/div&gt;
-
-&lt;/div&gt;
 
 
 ---
@@ -299,10 +234,9 @@ $$
 `\(T_M =\)` Mean Daily Temperature  
 `\(S_H =\)` Daylight hours
 
-This model takes into consideration only 2 variables &lt;br&gt;
-Test data R squared = 0.626  &lt;br&gt;
-The adjusted R squared value for the test data = 0.618  &lt;br&gt;
-The RMSE value for the testing data in this model = 6486.3  &lt;br&gt;
+Takes into consideration only 2 variables &lt;br&gt;
+Test data adjusted R squared = 0.618  &lt;br&gt;
+Test data RMSE  = 6486.3  &lt;br&gt;
 
 
 ---
@@ -325,10 +259,10 @@ $$
 `\(H_M =\)` Mean Daily Humidity  
 `\(S_H =\)` Daylight hours 
 
-From the residual plot we can see a cone pattern &lt;br&gt;
+Cone pattern in residual plot &lt;br&gt;
 Points are not randomly scattered around 0, so inconsistent variance &lt;br&gt;
-The adjusted R squared value for the testing data for this model = 0.638 &lt;br&gt;
-The RMSE value for the testing data = 6285.3 &lt;br&gt;
+Test data adjusted R squared = 0.638 &lt;br&gt;
+Test data RMSE = 6285.3 &lt;br&gt;
 
 
 ---
@@ -336,25 +270,32 @@ The RMSE value for the testing data = 6285.3 &lt;br&gt;
 class: inverse, middle
 ## The Model We Chose and Why
 &lt;p style="font-size: 24px;"&gt;
-Model 1: The 3 predictor model &lt;br&gt;
-Adjusted R squared value: model 1 is a suitable fit as its adjusted R squared value is larger, it can explain more of the variation in bike demand. &lt;br&gt;
-RMSE: Model 1 has a smaller RMSE value, demonstrating that it has less error and a higher prediction accuracy. &lt;br&gt;
+Model 1: The 2 predictor model &lt;br&gt;
+Model 2: The 3 predictor model &lt;br&gt;
+Adjusted R squared value: model 2 is a suitable fit as its adjusted R squared value is larger, it can explain more of the variation in bike demand. &lt;br&gt;
+RMSE: Model 2 has a smaller RMSE value, demonstrating that it has less error and a higher prediction accuracy. &lt;br&gt;
 5-Fold Cross Validation: &lt;br&gt;
-    2 predictor model: average R Squared value across the folds = 0.492, the RMSE value = 7133.2 &lt;br&gt;
-    3 predictor model: average R Squared value across the folds = 0.551, the RMSE value is 6712.5 &lt;br&gt;
+    Model 1: average R Squared value across the folds = 0.492, the RMSE value = 7133.2 &lt;br&gt;
+    Model 2: average R Squared value across the folds = 0.551, the RMSE value is 6712.5 &lt;br&gt;
     The 3 predictor model on average performs better&lt;br&gt;
 &lt;/p&gt;
 ---
 class: inverse, middle
 ## Why not any other model?
 &lt;p style="font-size: 28px;"&gt;
-Logistic models: Since we were not predicting a categorical variable, we could not use logistic models &lt;br&gt;
+- Logistic models: Not predicting a categorical variable so cannot use a logistic model &lt;br&gt;
 
-Model 4: While model 4 is simpler using only temperature and sunlight, it has a lower adjusted r square value and a higher RMSE value &lt;br&gt;
-It also only included two factors of weather as opposed to Model 1 which includes 3 factors &lt;br&gt;
+- 2 Predictors vs 3 Predictors &lt;br&gt;
 
-Singular Predictors: These only attributed for certain aspects of weather and did not provide a condensed answer to our research question &lt;br&gt;
+- Singular Predictors: Did not provide a condensed or comprehensive answer to our research question &lt;br&gt;
 &lt;/p&gt;
+
+---
+
+class: inverse, center, middle
+
+# Questions!
+
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>

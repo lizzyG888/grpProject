@@ -252,15 +252,13 @@ tempgroup <- ggplot(data = df_temp_mean, aes(x = temp_grp, y = mean_bike_count, 
 <img src="img/temperature.png" style="width: 100%; height: 400px; object-fit: contain;">
 
 The Pearson correlation coefficient was calculated to be 0.69982 to 5 significant figures <br>
-Both values are seen to rise and fall similarly <br> 
-We see a positive, moderate correlation between temperature and bike demand <br>
+
 </div>
 
 <div style="width: 50%;">
 
 <img src="img/tempgroup.png" style="width: 100%; height: 400px; object-fit: contain;">
 
-This can be seen easily through the bar chart above <br>
 While these figures only demonstrate correlation, its influence on variation in demand can be seen later on in the model with temperature as a singular predictor <br>
 
 </div>
@@ -296,8 +294,8 @@ humidity <- ggplot(df_bike_humid, aes(x = date)) +
 <div style="display: flex; justify-content: center;">
   <img src="img/humidity.png" style="width: 175%; height: 400px; object-fit: contain;">
 </div>
-At first glance it appears that bike demand and humidity rise and fall simultaneously <br>
-However, we see that there is no discernible pattern for humidity and hence a very small correlation between the two <br>
+
+There is no discernible pattern for humidity and hence a very small correlation between the two <br>
 Pearson correlation coefficient is only 0.028 <br>
 ---
 
@@ -334,9 +332,9 @@ rainbox <- ggplot(data = df, mapping = aes(x = rainfall_mm))+
 
 <img src="img/rainfall.png" style="width: 100%; height: 400px; object-fit: contain;">
 
-It appears that there is no visible relationship between the renting of bikes and rainfall <br>
+No visible relationship between the renting of bikes and rainfall <br>
 Rainfall remains low and constant throughout the year <br>
-The Pearson correlation coefficient -0.214 tells us there is a negative, weak relationship between the two <br>
+The Pearson correlation coefficient -0.214 <br>
 
 </div>
 
@@ -344,8 +342,8 @@ The Pearson correlation coefficient -0.214 tells us there is a negative, weak re
 
 <img src="img/rainbox.png" style="width: 100%; height: 400px; object-fit: contain;">
 
-The above graph shows that most, if not, all of the non-zero values for rainfall are anomalous, making it almost impossible to make a reliable model to predict bike count from rainfall <br>
-Hence, we decided not to include it in the final model <br>
+All of the non-zero values are anomalous <br>
+We decided not to include it in the final model <br>
 
 </div>
 
@@ -355,48 +353,6 @@ Hence, we decided not to include it in the final model <br>
 
 class: inverse, middle
 ## Singular Predictor Models
----
-
-class: inverse, center
-
-```{r trial 16 - model 1 assessment, echo=FALSE, fig.width=10, fig.height=4, out.width="65%", message=FALSE, warning=FALSE}
-#(MODEL- TEMPERATURE)
-bike_temp_fit <- linear_reg() %>% 
-  set_engine("lm") %>%
-   fit(day_bike_count ~ mean_day_temp_c, data = humid_temp)
-
- bike_temp_fit_aug <- augment(bike_temp_fit$fit)
-
-tempfit <- ggplot(bike_temp_fit_aug, mapping = aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.5) +
-  geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Mean Daily Temperature") +
-  theme_bw()
-
-#glance(bike_temp_fit)
-
-dir.create("img", showWarnings = FALSE)
-
-
-```
-
-
-
-
-<div style="display: flex; justify-content: center;">
-  <img src="img/tempfit.png" style="width: 185%; height: 450px; object-fit: contain;">
-</div>
-
-
-$$
-D_E = 8906.8 + 621.3T_M
-$$
-
-$D_E =$ Estimated Daily Demand  
-$T_M =$ Mean Temperature
-
-
-The residuals are not randomly distributed around zero with a cone shape <br>  
 
 ---
 
@@ -434,72 +390,6 @@ $D_E =$ Estimated Daily Demand
 $H_M =$ Mean Daily Humidity 
 
 R squared = 0.0007 <br> 
-
-
----
-
-class: inverse, center
-
-```{r sunlight predictor, echo = FALSE, message = FALSE, fig.width=10, fig.height=4, out.width="65%", warning = FALSE}
-#Creating linear model
-bike_sun_fit <- linear_reg() %>%
-  set_engine("lm") %>%
-  fit(day_bike_count ~ hours_of_sunlight, data = bike_sun_df)
-
-sunfit1 <- ggplot(data = bike_sun_df, mapping = aes(x = hours_of_sunlight, y = day_bike_count)) +
-  geom_jitter(alpha = 0.5, colour = "gold") +
-geom_smooth(method = "lm", colour = "skyblue", se = FALSE) +
-  labs( x = "Hours of Sunlight",
-        y = "Total Bike Count for a Day",
-        title = "Linear model for daily bike count\nfrom daylight hours") +
-  theme_bw()
-
-bike_sun_aug <- augment(bike_sun_fit$fit)
-
-sunfit2 <- ggplot(bike_sun_aug, mapping = aes(x = .fitted, y = .resid)) +
-  geom_jitter(alpha = 0.5) +
-  geom_hline(yintercept = 0, color = "gray", lty = "dashed") +
-  labs(x = "Predicted bike demand", y = "Residuals", title = "Residuals for Predicted Bike Demand\nfrom Daylight Hours") +
-  theme_bw()
-
-dir.create("img", showWarnings = FALSE)
-
-
-
-```
-
-
-
-<div style="display: flex; gap: 25px;">
-
-<div style="width: 50%;">
-
-<img src="img/sunfit1.png" style="width: 100%; height: 400px; object-fit: contain;">
-
-The variable was derived from the given variable solar radiation <br>
-
-
-</div>
-
-<div style="width: 50%;">
-
-<img src="img/sunfit2.png" style="width: 100%; height: 400px; object-fit: contain;">
-
-$$
-D_E = -25387.0 + 3461.6S_H
-$$
-
-\(D_E =\) Estimated Daily Demand  <br>
-
-\(S_H =\) Daylight hours <br>
- 
-  <br>
- 
-The residuals are scattered around zero with a cone pattern <br>
-
-</div>
-
-</div>
 
 
 ---
@@ -546,10 +436,9 @@ $D_E =$ Estimated Daily Demand
 $T_M =$ Mean Daily Temperature  
 $S_H =$ Daylight hours
 
-This model takes into consideration only 2 variables <br>
-Test data R squared = 0.626  <br>
-The adjusted R squared value for the test data = 0.618  <br>
-The RMSE value for the testing data in this model = 6486.3  <br>
+Takes into consideration only 2 variables <br>
+Test data adjusted R squared = 0.618  <br>
+Test data RMSE  = 6486.3  <br>
 
 
 ---
@@ -590,10 +479,10 @@ $T_M =$ Mean Daily Temperature
 $H_M =$ Mean Daily Humidity  
 $S_H =$ Daylight hours 
 
-From the residual plot we can see a cone pattern <br>
+Cone pattern in residual plot <br>
 Points are not randomly scattered around 0, so inconsistent variance <br>
-The adjusted R squared value for the testing data for this model = 0.638 <br>
-The RMSE value for the testing data = 6285.3 <br>
+Test data adjusted R squared = 0.638 <br>
+Test data RMSE = 6285.3 <br>
 
 
 ---
@@ -601,22 +490,29 @@ The RMSE value for the testing data = 6285.3 <br>
 class: inverse, middle
 ## The Model We Chose and Why
 <p style="font-size: 24px;">
-Model 1: The 3 predictor model <br>
-Adjusted R squared value: model 1 is a suitable fit as its adjusted R squared value is larger, it can explain more of the variation in bike demand. <br>
-RMSE: Model 1 has a smaller RMSE value, demonstrating that it has less error and a higher prediction accuracy. <br>
+Model 1: The 2 predictor model <br>
+Model 2: The 3 predictor model <br>
+Adjusted R squared value: model 2 is a suitable fit as its adjusted R squared value is larger, it can explain more of the variation in bike demand. <br>
+RMSE: Model 2 has a smaller RMSE value, demonstrating that it has less error and a higher prediction accuracy. <br>
 5-Fold Cross Validation: <br>
-    2 predictor model: average R Squared value across the folds = 0.492, the RMSE value = 7133.2 <br>
-    3 predictor model: average R Squared value across the folds = 0.551, the RMSE value is 6712.5 <br>
+    Model 1: average R Squared value across the folds = 0.492, the RMSE value = 7133.2 <br>
+    Model 2: average R Squared value across the folds = 0.551, the RMSE value is 6712.5 <br>
     The 3 predictor model on average performs better<br>
 </p>
 ---
 class: inverse, middle
 ## Why not any other model?
 <p style="font-size: 28px;">
-Logistic models: Since we were not predicting a categorical variable, we could not use logistic models <br>
+- Logistic models: Not predicting a categorical variable so cannot use a logistic model <br>
 
-Model 4: While model 4 is simpler using only temperature and sunlight, it has a lower adjusted r square value and a higher RMSE value <br>
-It also only included two factors of weather as opposed to Model 1 which includes 3 factors <br>
+- 2 Predictors vs 3 Predictors <br>
 
-Singular Predictors: These only attributed for certain aspects of weather and did not provide a condensed answer to our research question <br>
+- Singular Predictors: Did not provide a condensed or comprehensive answer to our research question <br>
 </p>
+
+---
+
+class: inverse, center, middle
+
+# Questions!
+
